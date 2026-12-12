@@ -1,0 +1,9 @@
+{
+  "name": "masking_example",
+  "inputs": ["A", "B", "C"],
+  "outputs": ["Y"],
+  "gates": [
+    {"type": "OR", "inputs": ["N1", "C"], "output": "Y"},
+    {"type": "AND", "inputs": ["A", "B"], "output": "N1"}
+  ]
+}
