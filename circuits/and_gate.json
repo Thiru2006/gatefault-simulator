@@ -1,0 +1,20 @@
+{
+  "name": "and_gate",
+  "inputs": [
+    "A",
+    "B"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "type": "AND",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "output": "Y"
+    }
+  ]
+}

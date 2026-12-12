@@ -1,0 +1,54 @@
+{
+  "name": "full_adder",
+  "inputs": [
+    "A0",
+    "B0",
+    "C0"
+  ],
+  "outputs": [
+    "C1",
+    "S0"
+  ],
+  "gates": [
+    {
+      "type": "XOR",
+      "inputs": [
+        "A0",
+        "B0"
+      ],
+      "output": "P0"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "P0",
+        "C0"
+      ],
+      "output": "S0"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "A0",
+        "B0"
+      ],
+      "output": "G0"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "P0",
+        "C0"
+      ],
+      "output": "H0"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "G0",
+        "H0"
+      ],
+      "output": "C1"
+    }
+  ]
+}

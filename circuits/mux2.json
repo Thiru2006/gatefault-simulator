@@ -1,0 +1,44 @@
+{
+  "name": "mux2",
+  "inputs": [
+    "D0",
+    "D1",
+    "S"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "type": "NOT",
+      "inputs": [
+        "S"
+      ],
+      "output": "NS"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "D0",
+        "NS"
+      ],
+      "output": "L"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "D1",
+        "S"
+      ],
+      "output": "R"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "L",
+        "R"
+      ],
+      "output": "Y"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "c17",
+  "inputs": [
+    "N1",
+    "N2",
+    "N3",
+    "N6",
+    "N7"
+  ],
+  "outputs": [
+    "N22",
+    "N23"
+  ],
+  "gates": [
+    {
+      "type": "NAND",
+      "inputs": [
+        "N1",
+        "N3"
+      ],
+      "output": "N10"
+    },
+    {
+      "type": "NAND",
+      "inputs": [
+        "N3",
+        "N6"
+      ],
+      "output": "N11"
+    },
+    {
+      "type": "NAND",
+      "inputs": [
+        "N2",
+        "N11"
+      ],
+      "output": "N16"
+    },
+    {
+      "type": "NAND",
+      "inputs": [
+        "N11",
+        "N7"
+      ],
+      "output": "N19"
+    },
+    {
+      "type": "NAND",
+      "inputs": [
+        "N10",
+        "N16"
+      ],
+      "output": "N22"
+    },
+    {
+      "type": "NAND",
+      "inputs": [
+        "N16",
+        "N19"
+      ],
+      "output": "N23"
+    }
+  ]
+}

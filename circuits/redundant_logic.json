@@ -1,0 +1,28 @@
+{
+  "name": "redundant_logic",
+  "inputs": [
+    "A",
+    "B"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "type": "AND",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "output": "N"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "A",
+        "N"
+      ],
+      "output": "Y"
+    }
+  ]
+}

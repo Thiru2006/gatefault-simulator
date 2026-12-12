@@ -1,0 +1,183 @@
+{
+  "name": "rca4",
+  "inputs": [
+    "A3",
+    "A2",
+    "A1",
+    "A0",
+    "B3",
+    "B2",
+    "B1",
+    "B0",
+    "C0"
+  ],
+  "outputs": [
+    "C4",
+    "S3",
+    "S2",
+    "S1",
+    "S0"
+  ],
+  "gates": [
+    {
+      "type": "XOR",
+      "inputs": [
+        "A0",
+        "B0"
+      ],
+      "output": "P0"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "P0",
+        "C0"
+      ],
+      "output": "S0"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "A0",
+        "B0"
+      ],
+      "output": "G0"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "P0",
+        "C0"
+      ],
+      "output": "H0"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "G0",
+        "H0"
+      ],
+      "output": "C1"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "A1",
+        "B1"
+      ],
+      "output": "P1"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "P1",
+        "C1"
+      ],
+      "output": "S1"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "A1",
+        "B1"
+      ],
+      "output": "G1"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "P1",
+        "C1"
+      ],
+      "output": "H1"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "G1",
+        "H1"
+      ],
+      "output": "C2"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "A2",
+        "B2"
+      ],
+      "output": "P2"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "P2",
+        "C2"
+      ],
+      "output": "S2"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "A2",
+        "B2"
+      ],
+      "output": "G2"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "P2",
+        "C2"
+      ],
+      "output": "H2"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "G2",
+        "H2"
+      ],
+      "output": "C3"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "A3",
+        "B3"
+      ],
+      "output": "P3"
+    },
+    {
+      "type": "XOR",
+      "inputs": [
+        "P3",
+        "C3"
+      ],
+      "output": "S3"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "A3",
+        "B3"
+      ],
+      "output": "G3"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "P3",
+        "C3"
+      ],
+      "output": "H3"
+    },
+    {
+      "type": "OR",
+      "inputs": [
+        "G3",
+        "H3"
+      ],
+      "output": "C4"
+    }
+  ]
+}

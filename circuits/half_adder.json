@@ -1,0 +1,29 @@
+{
+  "name": "half_adder",
+  "inputs": [
+    "A",
+    "B"
+  ],
+  "outputs": [
+    "C",
+    "S"
+  ],
+  "gates": [
+    {
+      "type": "XOR",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "output": "S"
+    },
+    {
+      "type": "AND",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "output": "C"
+    }
+  ]
+}
