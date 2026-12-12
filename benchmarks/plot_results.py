@@ -1,5 +1,6 @@
 """Generate GateFault benchmark and coverage visualizations."""
 import csv
+from tempfile import mkdtemp
 from pathlib import Path
 
 import matplotlib
@@ -16,7 +17,7 @@ from gatefault.simulator import Simulator
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results/figures"
+RUNS = ROOT / "results/runs"
 
 INK = "#172d49"
 TEAL = "#007969"
@@ -66,9 +67,9 @@ def canvas(title, note, panels=1):
     return fig, axes[0]
 
 
-def save(fig, name):
+def save(out, fig, name):
     for fmt in ("png", "svg"):
-        path = OUT / f"{name}.{fmt}"
+        path = out / f"{name}.{fmt}"
 
         fig.savefig(
             path,
@@ -126,7 +127,9 @@ def main():
 
         print("Validated", n)
 
-    OUT.mkdir(parents=True, exist_ok=False)
+    RUNS.mkdir(parents=True, exist_ok=True)
+    out = Path(mkdtemp(prefix="figures-", dir=str(RUNS)))
+    print("Figures:", out)
 
     y = np.arange(len(names))
 
@@ -186,7 +189,7 @@ def main():
                 weight="bold"
             )
 
-        save(fig, key)
+        save(out, fig, key)
 
     # Figure 3: eliminated fault checks.
     fig, (ax,) = canvas(
@@ -207,7 +210,7 @@ def main():
         xlabel="Reduction in fault checks (%)"
     )
 
-    save(fig, "checks")
+    save(out, fig, "checks")
 
     # Figure 4: detection matrix.
     r = runs["masking_example"]
@@ -250,7 +253,7 @@ def main():
                     color="white"
                 )
 
-    save(fig, "matrix")
+    save(out, fig, "matrix")
 
     # Figures 5, 6 and 7: pattern-dependent behavior.
     experiments = [
@@ -368,7 +371,7 @@ def main():
                     "/ 100"
                 )
 
-        save(fig, mode)
+        save(out, fig, mode)
 
 
 if __name__ == "__main__":
