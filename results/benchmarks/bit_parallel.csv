@@ -1,0 +1,9 @@
+circuit,patterns,faults,serial_ms,packed_ms,speedup
+and_gate,4,6,0.0384,0.0203,1.89
+c17,32,22,2.6580,0.2318,11.47
+full_adder,8,16,0.4458,0.0955,4.67
+half_adder,4,8,0.1238,0.0509,2.43
+masking_example,8,10,0.2649,0.0730,3.63
+mux2,8,14,0.5292,0.1102,4.80
+rca4,512,58,535.1072,10.7275,49.88
+redundant_logic,4,8,0.0667,0.0278,2.40

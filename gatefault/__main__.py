@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from .analysis import analyze
+from .packed import analyze_packed
 from .circuit import load_circuit
 from .patterns import custom, exhaustive, random_patterns
 from .report import export, label
@@ -16,6 +17,7 @@ def main():
     p.add_argument("--patterns", type=int, help="Random pattern count")
     p.add_argument("--seed", type=int, help="Random seed")
     p.add_argument("--vectors", nargs="+", help="Custom binary strings")
+    p.add_argument("--engine", choices=["serial", "packed"], default="serial")
     p.add_argument("--out", type=Path, help="New directory for CSV files")
     args = p.parse_args()
 
@@ -37,9 +39,10 @@ def main():
         else:
             source = exhaustive(width)
 
-        result = analyze(Simulator(circuit), source)
+        engine = analyze_packed if args.engine == "packed" else analyze
+        result = engine(Simulator(circuit), source)
         summary = dict(
-            circuit=circuit.name, mode=args.mode, seed=args.seed,
+            circuit=circuit.name, engine=args.engine, mode=args.mode, seed=args.seed,
             inputs=" ".join(circuit.inputs), patterns=len(result.vectors),
             faults=len(result.faults), events=sum(map(sum, result.matrix)),
             detected=len(result.detected), undetected=len(result.undetected),
@@ -50,7 +53,7 @@ def main():
     except (ValueError, OSError) as exc:
         p.error(str(exc))
 
-    print(f"{circuit.name} | {args.mode} | {len(result.vectors)} patterns")
+    print(f"{circuit.name} | {args.engine} | {args.mode} | {len(result.vectors)} patterns")
     print(f"Detected {len(result.detected)}/{len(result.faults)} faults "
           f"({result.coverage:.2f}%) | {summary['events']} detection events")
     print("Undetected:", ", ".join(map(label, result.undetected)) or "none")
